@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Teddy Day 🐼</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe4ec, #e0f7fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      width: 92%;
+      max-width: 420px;
+      border-radius: 28px;
+      padding: 28px 22px 32px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 18px;
+    }
+
+    .panda {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .face {
+      background: #fff;
+      width: 160px;
+      height: 140px;
+      border-radius: 80px;
+      position: absolute;
+      left: 10px;
+      top: 30px;
+    }
+
+    .ear {
+      width: 50px;
+      height: 50px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+    }
+
+    .ear.left { left: 15px; }
+    .ear.right { right: 15px; }
+
+    .eye {
+      width: 32px;
+      height: 36px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 40px;
+      animation: blink 4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 95%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+
+    .eye.left { left: 35px; }
+    .eye.right { right: 35px; }
+
+    .eye::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
+
+    .nose {
+      width: 16px;
+      height: 12px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .mouth {
+      width: 40px;
+      height: 20px;
+      border-bottom: 4px solid #000;
+      border-radius: 0 0 40px 40px;
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .arm {
+      width: 50px;
+      height: 60px;
+      background: #000;
+      border-radius: 30px;
+      position: absolute;
+      bottom: 0;
+    }
+
+    .arm.left {
+      left: 0;
+      transform-origin: top right;
+      animation: wave 1.5s infinite ease-in-out;
+    }
+
+    @keyframes wave {
+      0%,100% { transform: rotate(0deg); }
+      50% { transform: rotate(25deg); }
+    }
+
+    .arm.right {
+      right: 0;
+    }
+
+    .bubble {
+      margin-top: 18px;
+      background: #fff0f6;
+      padding: 16px;
+      border-radius: 20px;
+      font-size: 1.05rem;
+      color: #444;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: hearts 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes hearts {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="title">Happy Teddy Day 🧸🐼</div>
+
+    <div class="panda">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+        <div class="mouth"></div>
+      </div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+    </div>
+
+    <div class="bubble" id="text">
+      I’m not a teddy… but I’m softer than one 🐼💖
+    </div>
+
+    <div class="footer">
+      Panda hug sent successfully 🤍
+    </div>
+  </div>
+
+<script>
+  const lines = [
+    "I’m a panda, not a teddy… but I still stole your heart 🐼💘",
+    "Warning ⚠️ Panda hugs are addictive.",
+    "I eat bamboo… but I’m stuck on you 🌿❤️",
+    "If cuddles were a subject, I’d top the exam 🧸📚",
+    "You + Me + Panda hug = Perfect equation 🐼➕💞"
+  ];
+
+  let i = 0;
+  setInterval(() => {
+    document.getElementById("text").textContent = lines[i % lines.length];
+    i++;
+  }, 2500);
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.bottom = "20px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }, 600);
+</script>
+</body>
+</html>
